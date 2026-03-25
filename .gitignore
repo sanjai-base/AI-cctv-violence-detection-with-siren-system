@@ -1,0 +1,28 @@
+# Python virtual environments
+venv/
+venv2/
+env/
+.env
+
+# API Keys and sensitive configuration
+configs/config.yaml
+
+# Downloaded weights (YOLO auto-downloads these)
+*.pt
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Datasets (they can be huge)
+data/raw/
+data/frames/
+
+# Logs
+logs/
+
+# IDE settings
+.vscode/
+.idea/

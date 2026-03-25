@@ -1,0 +1,47 @@
+system:
+  log_level: "INFO" 
+  log_dir: "logs"
+
+camera:
+  source: 0  
+  fps: 30
+  resolution: [640, 480] 
+
+detection:
+  yolo_model: "yolov8n.pt" 
+  confidence_threshold: 0.5
+  nms_threshold: 0.4
+  target_classes: [0] 
+
+classifier:
+  model_path: "models/weights/violence_classifier.pth"
+  sequence_length: 16 
+  image_size: [224, 224] 
+  violence_threshold: 0.7 
+
+risk_assessment:
+  alert_threshold: 0.85 
+  cooldown_seconds: 16 
+
+alerts:
+  siren:
+    enabled: true
+    audio_file: "assets/siren.mp3"
+  sms:
+    enabled: true 
+    twilio_account_sid: "YOUR_TWILIO_ACCOUNT_SID_HERE"
+    twilio_auth_token: "YOUR_TWILIO_AUTH_TOKEN_HERE"
+    twilio_phone_number: "+1XXXXXXXXXX"
+    destination_phone_numbers:
+      - "+1YYYYYYYYYY"
+      - "+1ZZZZZZZZZZ"
+  location:
+    enabled: true
+    method: "static" 
+    static_lat: "12.978569" 
+    static_lng: "79.967938" 
+
+dataset:
+  raw_video_dir: "data/raw"
+  processed_frames_dir: "data/frames"
+  videos_per_class: 10
